@@ -1,0 +1,25 @@
+import pandas as pd
+df = pd.read_csv("data.csv")
+print(df.head())
+print(df.info())
+print(df.isnull().sum())
+df = df.dropna()
+print(df.isnull().sum())
+df['Order Date'] = pd.to_datetime(df['Order Date'], format='%d/%m/%Y')
+df['Ship Date'] = pd.to_datetime(df['Ship Date'],format='%d/%m/%Y')
+df = df.drop_duplicates()
+print(df.info())
+print("Total Sales:",df['Sales'].sum())
+print(df.groupby('Category')['Sales'].sum())
+print(df.groupby('Region')['Sales'].sum())
+print(df.groupby('Product Name')['Sales'].sum().sort_values(ascending=False).head())
+df['Month']=df['Order Date'].dt.month
+print(df.groupby('Month')['Sales'].sum())
+import matplotlib.pyplot as plt
+df.groupby('Category')['Sales'].sum().plot(kind='bar')
+plt.title("Sales by Category")
+plt.show()
+df.groupby('Month')['Sales'].sum().plot(kind='line')
+plt.title("Monthly Sales Trend")
+plt.show()
+
